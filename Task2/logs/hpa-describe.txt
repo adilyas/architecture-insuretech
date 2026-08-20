@@ -1,0 +1,28 @@
+Name:                                                     scaletestapp
+Namespace:                                                default
+Labels:                                                   <none>
+Annotations:                                              <none>
+CreationTimestamp:                                        Wed, 19 Aug 2026 23:35:16 +0300
+Reference:                                                Deployment/scaletestapp
+Metrics:                                                  ( current / target )
+  resource memory on pods  (as a percentage of request):  32% (10020Ki) / 80%
+Min replicas:                                             1
+Max replicas:                                             10
+Deployment pods:                                          1 current / 1 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:
+  Type     Reason                        Age                 From                       Message
+  ----     ------                        ----                ----                       -------
+  Normal   SuccessfulRescale             59m                 horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+  Warning  FailedComputeMetricsReplicas  34m (x28 over 65m)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get memory resource metric value: failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+  Normal   SuccessfulRescale             21m (x3 over 19h)   horizontal-pod-autoscaler  New size: 2; reason: memory resource utilization (percentage of request) above target
+  Warning  FailedGetResourceMetric       13m (x72 over 65m)  horizontal-pod-autoscaler  failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+  Normal   SuccessfulRescale             9m4s (x3 over 54m)  horizontal-pod-autoscaler  New size: 1; reason: All metrics below target
+
+NAME                            READY   STATUS    RESTARTS       AGE
+scaletestapp-5c56b886f8-rzd6q   1/1     Running   13 (18m ago)   47m
